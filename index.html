@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Baby 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{
+  width:100%;height:100%;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(180deg,#14001c,#0b0b0f);
+  overflow:hidden;
+  color:white;
+}
+
+.container{
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:24px;
+}
+
+.slide{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  animation:fade .8s ease;
+}
+.slide.active{display:flex}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.cat{
+  width:260px;
+  border-radius:16px;
+  margin-bottom:24px;
+}
+
+.text{
+  font-size:20px;
+  line-height:1.6;
+  max-width:420px;
+}
+
+.tap{
+  position:fixed;
+  bottom:16px;
+  width:100%;
+  text-align:center;
+  font-size:12px;
+  opacity:.6;
+}
+
+.buttons{
+  margin-top:28px;
+  display:flex;
+  gap:20px;
+}
+button{
+  padding:14px 36px;
+  border:none;
+  border-radius:18px;
+  font-size:14px;
+  background:#ff5f8f;
+  color:white;
+}
+.no{
+  background:#777;
+  position:relative;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="slide active">
+    <img class="cat" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+    <div class="text">
+      hey baby…<br>
+      you came into my life<br>
+      at the right time.
+    </div>
+  </div>
+
+  <div class="slide">
+    <img class="cat" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+    <div class="text">
+      i like you,<br>
+      just being yourself.
+    </div>
+  </div>
+
+  <div class="slide">
+    <img class="cat" src="https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif">
+    <div class="text">
+      so always love yourself first,<br>
+      okay?
+    </div>
+  </div>
+
+  <div class="slide">
+    <img class="cat" src="https://media.giphy.com/media/13borq7Zo2kulO/giphy.gif">
+    <div class="text">
+      baby…<br>
+      will you be my valentine?
+    </div>
+
+    <div class="buttons">
+      <button onclick="yes()">YES 💗</button>
+      <button class="no" onclick="run(this)">NO</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="tap">tap anywhere 💗</div>
+
+<script>
+const slides=document.querySelectorAll('.slide');
+let idx=0;
+
+document.body.addEventListener('click',()=>{
+  if(idx<slides.length-1){
+    slides[idx].classList.remove('active');
+    idx++;
+    slides[idx].classList.add('active');
+  }
+});
+
+function run(btn){
+  btn.style.transform=
+    `translate(${Math.random()*140-70}px,${Math.random()*90-45}px)`;
+}
+
+function yes(){
+  document.body.innerHTML=`
+    <div class="container">
+      <div class="slide active">
+        <img class="cat" src="https://media.giphy.com/media/11sBLVxNs7v6WA/giphy.gif">
+        <div class="text">
+          yay 💗<br>
+          happy valentine, baby.<br>
+          always be my side, pwease.
+        </div>
+      </div>
+    </div>`;
+}
+</script>
+
+</body>
+</html>
